@@ -1,17 +1,502 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Git Practive</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favourite Person ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff4f6;
+    color: #653b4b;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffd6e3, #fff0f5, #f9d4e4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.5s infinite;
+    display: inline-block;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    color: #d64b78;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 78px);
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 550px;
+    margin: auto;
+}
+
+.btn {
+    border: none;
+    background: #d94e7b;
+    color: white;
+    padding: 15px 32px;
+    border-radius: 40px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: .3s;
+    box-shadow: 0 8px 25px #d94e7b55;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    background: #b93262;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    color: #e66b91;
+    opacity: .5;
+    animation: floatUp 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #9d7180;
+    margin-bottom: 45px;
+}
+
+.reasons {
+    background: #fffafd;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 32px 22px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px #a94b7020;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card span {
+    font-size: 38px;
+}
+
+.card h3 {
+    color: #d64b78;
+    margin: 15px 0;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #876b76;
+}
+
+.gallery {
+    background: linear-gradient(135deg, #ffe6ed, #fff5f8);
+}
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.photo {
+    height: 280px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #f8b7cc, #fce6ed);
+    border: 8px solid white;
+    box-shadow: 0 8px 25px #a94b7020;
+    overflow: hidden;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-label {
+    margin-top: 12px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 27px;
+    color: #c34c76;
+}
+
+.letter-section {
+    background: #fffafd;
+}
+
+.envelope {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    border-radius: 25px;
+    padding: 45px 30px;
+    box-shadow: 0 10px 40px #b94c7425;
+}
+
+.envelope-icon {
+    font-size: 65px;
+}
+
+.letter {
+    display: none;
+    margin-top: 25px;
+    line-height: 2;
+    text-align: left;
+    color: #78515f;
+    animation: appear .8s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.surprise {
+    background: linear-gradient(135deg, #f8b7cd, #fce5ed);
+}
+
+.surprise h2 {
+    font-size: clamp(32px, 6vw, 55px);
+}
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    background: #663c4d;
+    color: white;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    section { padding: 65px 18px; }
+    .section-title { font-size: 34px; }
+    .envelope { padding: 30px 20px; }
+}
+</style>
 </head>
+
 <body>
-    <p>Welcome bro!</p>
-    <p>Hey bro, this is 2nd commit</p>
-    <p>Hey bro, this is 3rd commit</p>
-    <p>Hey bro, this is 4th commit</p>
-    <p>Hey bro, this is 5th commit</p>
-    <p>Hey bro, this is 6th commit</p>
+
+<!-- WELCOME SECTION -->
+<div class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="heart">❤️</div>
+
+        <h1 class="script">
+            Hey Beautiful!
+        </h1>
+
+        <p>
+            I created this little corner of the internet
+            just for you. Because someone as special as you
+            deserves something special too.
+        </p>
+
+        <button class="btn"
+        onclick="document.getElementById('reasons').scrollIntoView()">
+            Explore My Little Surprise 💗
+        </button>
+    </div>
+
+</div>
+
+<!-- REASONS SECTION -->
+<section class="reasons" id="reasons">
+
+    <h2 class="script section-title">
+        Why You're Special
+    </h2>
+
+    <p class="subtitle">
+        Just a few reasons among a million others...
+    </p>
+
+    <div class="card-container">
+
+        <div class="card">
+            <span>😊</span>
+            <h3>Your Smile</h3>
+            <p>
+                Your smile has a way of making
+                even an ordinary day feel beautiful.
+            </p>
+        </div>
+
+        <div class="card">
+            <span>💖</span>
+            <h3>Your Heart</h3>
+            <p>
+                Your kindness and the way you care
+                make you truly one of a kind.
+            </p>
+        </div>
+
+        <div class="card">
+            <span>🌸</span>
+            <h3>Your Personality</h3>
+            <p>
+                There is something about you that
+                makes every conversation memorable.
+            </p>
+        </div>
+
+        <div class="card">
+            <span>✨</span>
+            <h3>Simply You</h3>
+            <p>
+                I don't need a reason to appreciate you.
+                Being yourself is already enough.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="gallery">
+
+    <h2 class="script section-title">
+        Our Little Memories
+    </h2>
+
+    <p class="subtitle">
+        Every picture has a story. Every moment has a feeling.
+    </p>
+
+    <div class="photos">
+
+        <div>
+            <div class="photo">
+                <!-- Replace with your photo -->
+                <img src="photo1.jpg" alt="Our memory">
+            </div>
+            <div class="photo-label">A beautiful moment ❤️</div>
+        </div>
+
+        <div>
+            <div class="photo">
+                <img src="photo2.jpg" alt="Our memory">
+            </div>
+            <div class="photo-label">A special memory 🌷</div>
+        </div>
+
+        <div>
+            <div class="photo">
+                <img src="photo3.jpg" alt="Our memory">
+            </div>
+            <div class="photo-label">Forever memorable 💕</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="letter-section">
+
+    <h2 class="script section-title">
+        A Little Letter For You
+    </h2>
+
+    <p class="subtitle">
+        There is something I want you to read...
+    </p>
+
+    <div class="envelope">
+
+        <div class="envelope-icon">💌</div>
+
+        <h3 class="script" style="font-size:35px;">
+            My Dear Favourite Person
+        </h3>
+
+        <button class="btn" onclick="openLetter()">
+            Open Your Letter 💗
+        </button>
+
+        <div class="letter" id="loveLetter">
+
+            <p>Hey You! ❤️</p>
+
+            <br>
+
+            <p>
+                I don't know if I say it enough, but I genuinely
+                appreciate having you in my life.
+            </p>
+
+            <p>
+                Thank you for your beautiful smile, your
+                conversations, your kindness, and all those
+                little moments that make life brighter.
+            </p>
+
+            <p>
+                I hope you always remember how special you are.
+                Never stop smiling, never stop dreaming,
+                and never stop being the wonderful person you are.
+            </p>
+
+            <br>
+
+            <p>Sending you a big hug! 🫂</p>
+
+            <p class="script" style="font-size:32px;color:#d64b78;">
+                With lots of love ❤️
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section class="surprise">
+
+    <h2 class="script">
+        One Last Thing...
+    </h2>
+
+    <p style="margin-top:20px;line-height:2;">
+        No matter how many beautiful websites exist,
+        this one has something unique.
+        <br>
+        It was made with you in mind. 💗
+    </p>
+
+    <button class="btn" onclick="showSurprise()">
+        Click For A Surprise 🎁
+    </button>
+
+    <h2 class="script" id="finalMessage"
+    style="display:none;margin-top:35px;">
+        You are amazing. Never forget that! ❤️
+    </h2>
+
+</section>
+
+<footer>
+    Made with ❤️ and a little extra love.
+    <br>
+    Just for someone special.
+</footer>
+
+<script>
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.innerHTML = ["❤️", "💕", "💗", "🌸"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+
+// Open love letter
+function openLetter() {
+    document.getElementById("loveLetter")
+        .classList.toggle("show");
+}
+
+// Final surprise
+function showSurprise() {
+    document.getElementById("finalMessage").style.display = "block";
+
+    for (let i = 0; i < 25; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+</script>
 
 </body>
 </html>
