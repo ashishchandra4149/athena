@@ -32,7 +32,8 @@ let timeLeft = 10;
 let countdown = null;
 let gameStarted = false;
 
-const winningChance = 0.05;
+// 1% winning chance
+const winningChance = 0.01;
 
 
 /* =========================
@@ -123,6 +124,8 @@ function moveButton() {
     surpriseBtn.style.left = randomX + "px";
     surpriseBtn.style.top = randomY + "px";
 
+    surpriseBtn.style.transform = "none";
+
 }
 
 
@@ -149,8 +152,8 @@ function winGame() {
    MOUSE CHALLENGE
 ========================= */
 
-// The button escapes 95% of the time.
-// In the remaining 5%, it stays still.
+// The button escapes 99% of the time.
+// It stays still 1% of the time.
 
 surpriseBtn.addEventListener("pointerenter", function (event) {
 
@@ -163,6 +166,9 @@ surpriseBtn.addEventListener("pointerenter", function (event) {
             moveButton();
 
         }
+
+        // If the random result is below 0.01,
+        // the button stays still and can be clicked.
 
     }
 
@@ -204,10 +210,14 @@ surpriseBtn.addEventListener("click", function () {
 
     if (!gameStarted) return;
 
-    // If a mouse click reaches the button,
-    // the player has successfully caught it.
+    // If the mouse successfully clicks
+    // the button, the player wins.
 
-    winGame();
+    if (winningChance > 0) {
+
+        winGame();
+
+    }
 
 });
 
@@ -240,8 +250,6 @@ successBtn.addEventListener("click", function () {
     successModal.classList.add("hidden");
 
     challengeSection.classList.add("hidden");
-
-    // Show a special greeting for the winner
 
     finalSection.innerHTML = `
 
