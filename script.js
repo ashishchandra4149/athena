@@ -28,7 +28,7 @@ const mainFooter = document.getElementById("mainFooter");
    GAME VARIABLES
 ========================= */
 
-let timeLeft = 10;
+let timeLeft = 3;
 let countdown = null;
 let gameStarted = false;
 
@@ -48,7 +48,7 @@ yesBtn.addEventListener("click", function () {
 
     gameStarted = true;
 
-    timeLeft = 10;
+    timeLeft = 3;
 
     timerDisplay.textContent = timeLeft;
 
