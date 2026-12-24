@@ -28,7 +28,7 @@ const mainFooter = document.getElementById("mainFooter");
    GAME VARIABLES
 ========================= */
 
-let timeLeft = 3;
+let timeLeft = 5;
 let countdown = null;
 let gameStarted = false;
 
@@ -48,7 +48,7 @@ yesBtn.addEventListener("click", function () {
 
     gameStarted = true;
 
-    timeLeft = 3;
+    timeLeft = 5;
 
     timerDisplay.textContent = timeLeft;
 
@@ -152,9 +152,6 @@ function winGame() {
    MOUSE CHALLENGE
 ========================= */
 
-// The button escapes 99% of the time.
-// It stays still 1% of the time.
-
 surpriseBtn.addEventListener("pointerenter", function (event) {
 
     if (!gameStarted) return;
@@ -166,9 +163,6 @@ surpriseBtn.addEventListener("pointerenter", function (event) {
             moveButton();
 
         }
-
-        // If the random result is below 0.01,
-        // the button stays still and can be clicked.
 
     }
 
@@ -210,14 +204,7 @@ surpriseBtn.addEventListener("click", function () {
 
     if (!gameStarted) return;
 
-    // If the mouse successfully clicks
-    // the button, the player wins.
-
-    if (winningChance > 0) {
-
-        winGame();
-
-    }
+    winGame();
 
 });
 
@@ -231,8 +218,6 @@ tryAgainBtn.addEventListener("click", function () {
     timeoutModal.classList.add("hidden");
 
     challengeSection.classList.add("hidden");
-
-    // Show the grand Christmas greeting
 
     finalSection.classList.remove("hidden");
 
