@@ -219,6 +219,8 @@ tryAgainBtn.addEventListener("click", function () {
 
     challengeSection.classList.add("hidden");
 
+    // Show Christmas greeting after losing
+
     finalSection.classList.remove("hidden");
 
     mainFooter.classList.add("hidden");
@@ -236,9 +238,11 @@ successBtn.addEventListener("click", function () {
 
     challengeSection.classList.add("hidden");
 
+    // Special Christmas wish for the winner
+
     finalSection.innerHTML = `
 
-        <div class="final-icon">🎁❤️</div>
+        <div class="final-icon">🎁🎅❤️</div>
 
         <p class="subtitle">
             YOU ARE THE LUCKY ONE!
@@ -253,23 +257,35 @@ successBtn.addEventListener("click", function () {
             ✨ 🎁 ❄️ 🎄 ❄️ 🎁 ✨
         </div>
 
-        <p class="final-message">
+        <div class="final-message">
 
-            OMG! You actually caught the surprise!
+            <h2>You got it! 😁😂</h2>
+
+            <br>
+
+            <h2>
+                Now Bilal Sir will give you
+                one more treat! 🎁
+            </h2>
+
+            <br>
+
+            <h2>
+                Go ahead and request him! 😂❤️
+            </h2>
 
             <br><br>
 
-            Congratulations! You're officially
-            the luckiest person this Christmas!
+            May your Christmas be filled with
+            happiness, love, laughter and
+            beautiful memories.
 
             <br><br>
 
-            May your life always be filled with
-            happiness, love and beautiful memories.
+            Keep smiling, keep shining and
+            enjoy every little moment of life!
 
-            ❤️
-
-        </p>
+        </div>
 
         <div class="final-christmas">
             With lots of love ❤️
