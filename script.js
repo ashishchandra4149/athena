@@ -23,6 +23,9 @@ const successBtn = document.getElementById("successBtn");
 
 const mainFooter = document.getElementById("mainFooter");
 
+const christmasMusic = document.getElementById("christmasMusic");
+const musicBtn = document.getElementById("musicBtn");
+
 
 /* =========================
    GAME VARIABLES
@@ -32,8 +35,82 @@ let timeLeft = 5;
 let countdown = null;
 let gameStarted = false;
 
-// 1% winning chance
+// 1% winning chance for touch attempts
 const winningChance = 0.01;
+
+
+/* =========================
+   CHRISTMAS MUSIC
+========================= */
+
+let musicPlaying = false;
+
+async function playMusic() {
+
+    try {
+
+        await christmasMusic.play();
+
+        musicPlaying = true;
+
+        musicBtn.textContent = "🔊 Music ON";
+
+    } catch (error) {
+
+        musicPlaying = false;
+
+        musicBtn.textContent = "🔇 Music OFF";
+
+        console.log("Music playback failed:", error);
+
+    }
+
+}
+
+
+function pauseMusic() {
+
+    christmasMusic.pause();
+
+    musicPlaying = false;
+
+    musicBtn.textContent = "🔇 Music OFF";
+
+}
+
+
+// Music ON/OFF button
+musicBtn.addEventListener("click", function () {
+
+    if (musicPlaying) {
+
+        pauseMusic();
+
+    } else {
+
+        playMusic();
+
+    }
+
+});
+
+
+// Keep button text synchronized
+christmasMusic.addEventListener("play", function () {
+
+    musicPlaying = true;
+
+    musicBtn.textContent = "🔊 Music ON";
+
+});
+
+christmasMusic.addEventListener("pause", function () {
+
+    musicPlaying = false;
+
+    musicBtn.textContent = "🔇 Music OFF";
+
+});
 
 
 /* =========================
@@ -45,6 +122,9 @@ yesBtn.addEventListener("click", function () {
     questionSection.classList.add("hidden");
 
     challengeSection.classList.remove("hidden");
+
+    // Start Jingle Bells
+    playMusic();
 
     gameStarted = true;
 
@@ -110,18 +190,23 @@ function moveButton() {
     if (!gameStarted) return;
 
     const areaWidth = playArea.clientWidth;
+
     const areaHeight = playArea.clientHeight;
 
     const buttonWidth = surpriseBtn.offsetWidth;
+
     const buttonHeight = surpriseBtn.offsetHeight;
 
     const maxX = Math.max(0, areaWidth - buttonWidth);
+
     const maxY = Math.max(0, areaHeight - buttonHeight);
 
     const randomX = Math.random() * maxX;
+
     const randomY = Math.random() * maxY;
 
     surpriseBtn.style.left = randomX + "px";
+
     surpriseBtn.style.top = randomY + "px";
 
     surpriseBtn.style.transform = "none";
@@ -204,7 +289,14 @@ surpriseBtn.addEventListener("click", function () {
 
     if (!gameStarted) return;
 
-    winGame();
+    // Only mouse clicks reach this point.
+    // Touch attempts are handled by pointerdown.
+
+    if (gameStarted) {
+
+        winGame();
+
+    }
 
 });
 
